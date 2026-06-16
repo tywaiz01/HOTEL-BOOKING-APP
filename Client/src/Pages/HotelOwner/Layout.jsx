@@ -2,8 +2,16 @@ import React from 'react'
 import Navbar from '../../components/HotelOwner/Navbar.jsx'
 import Sidebar from '../../components/HotelOwner/Sidebar.jsx'
 import { Outlet } from 'react-router-dom'
+import { useAppContext } from '../../connext/AppContext.jsx'
+import { useEffect } from 'react'
 
 const Layout = () => {
+  const {isOwner, navigate} = useAppContext();
+  useEffect(()=>{
+      if(!isOwner){
+        navigate('/')
+      }
+  },[isOwner])
   return (
     <div className='flex flex-col min-h-screen'>
         <Navbar/>

@@ -4,7 +4,7 @@ import { assets } from '../assets/assets'
 
 const HotelCard = ({room, index}) => {
   return (
-    <div className='relative w-72 rounded-xl overflow-hidden bg-white text-gray-500/90 shadow-[0px_4px_4px_rgba(0,0,0,0.05)]'> 
+    <div className='relative rounded-xl overflow-hidden bg-white text-gray-500/90 shadow-[0px_4px_4px_rgba(0,0,0,0.05)]'> 
       <Link to={'/rooms/' + room._id} onClick={()=> scrollTo(0,0)}>  
         <img src={room.images[0]} alt="" className='w-full object-cover' />
         {index % 2 === 0 && (

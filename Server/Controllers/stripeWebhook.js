@@ -1,5 +1,5 @@
 import Stripe from 'stripe'
-import Booking from '..Models/Booking.js'
+import Booking from '../Models/Booking.js'
 
 // API to handle stripe webhook
 

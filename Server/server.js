@@ -11,6 +11,7 @@ import hotelRouter from "./Routes/hotelRoutes.js";
 import connectCloudinary from "./Config/cloudinary.js";
 import roomRouter from "./Routes/roomRoutes.js";
 import bookingRouter from "./Routes/bookingRoutes.js";
+import { stripeWebhook } from "./Controllers/stripeWebhook.js";
 
 connectDB();
 connectCloudinary();
@@ -21,6 +22,9 @@ app.use(cors({
     origin: ['http://localhost:5173', 'https://swiftstay1.vercel.app'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }))
+
+// API to listn to Stripe webhooks
+app.post('/api/stripe', express.raw({type : "application/json"}), stripeWebhook)
 
 app.use(express.json());
 

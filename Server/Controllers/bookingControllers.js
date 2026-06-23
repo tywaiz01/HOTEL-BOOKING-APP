@@ -97,8 +97,13 @@ export const createBooking = async (req, res)=>{
         console.log("Sending email to:", req.user.email);
         console.log("From:", process.env.SENDER_EMAIL);
 
-        await transporter.sendMail(mailOptions);
-        console.log("Email sent successfully");
+        try {
+            await transporter.sendMail(mailOptions);
+            console.log("✅ Booking email sent to:", req.user.email);
+        } catch (emailError) {
+            console.error("❌ Email failed (but booking succeeded):", emailError.message);
+            // Do NOT throw or return error here
+        }
 
         res.json({ success: true, message: "Booking created successfully" })
 

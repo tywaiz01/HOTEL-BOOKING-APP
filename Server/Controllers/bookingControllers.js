@@ -1,4 +1,4 @@
-import transporter from '../Config/nodemailer.js'
+import sendEmail from "../Utils/sendEmail.js";
 import Booking from "../Models/Booking.js"
 import Room from "../Models/Room.js";
 import Hotel from "../Models/Hotel.js";
@@ -72,49 +72,49 @@ export const createBooking = async (req, res)=>{
         });
 
         
-        const mailOptions = {
-            from : process.env.SENDER_EMAIL,
-            to:req.user.email,
-            subject:'Hotel Booking Details',
-            html:`
+        const htmlContent = `
             <h2>Your Booking Details</h2>
+
             <p>Dear ${req.user.username},</p>
-            <p>Thank you for your booking! Here are your deetails :</p>
+
+            <p>Thank you for your booking! Here are your details:</p>
+
             <ul>
-                <li><strong>Booking ID :</strong> ${booking._id}</li>
-                <li><strong>Hotel Name :</strong> ${roomData.hotel.name}</li>
-                <li><strong>Location :</strong> ${roomData.hotel.address}</li>
-                <li><strong>Date :</strong> ${booking.checkInDate.toDateString()}</li>
-                <li><strong>Booking Amount  :</strong> ${process.env.CURRENCY || '$'} ${booking.totalPrice} / Night</li>
-                 <p>We look forward to welcoming you !</p>
-                 <p>If you need any changes , feel free to contact us.</p>
+                <li><strong>Booking ID:</strong> ${booking._id}</li>
+
+                <li><strong>Hotel Name:</strong> ${roomData.hotel.name}</li>
+
+                <li><strong>Location:</strong> ${roomData.hotel.address}</li>
+
+                <li><strong>Date:</strong> ${booking.checkInDate.toDateString()}</li>
+
+                <li>
+                    <strong>Booking Amount:</strong>
+                    ${process.env.CURRENCY || "$"} ${booking.totalPrice} / Night
+                </li>
             </ul>
-            `
+
+            <p>We look forward to welcoming you!</p>
+
+            <p>If you need any changes, feel free to contact us.</p>
+        `;
+
+        try {
+            await sendEmail(
+                req.user.email,
+                "Hotel Booking Details",
+                htmlContent
+            );
+
+            console.log("✅ Booking email sent to:", req.user.email);
+
+        } catch (emailError) {
+            console.error(
+                "❌ Email failed:",
+                emailError.response?.data || emailError.message
+            );
         }
 
-        // await transporter.sendMail(mailOptions) 
-        // res.json({success : true , message : "Booking created successfully" })
-        console.log("Sending email to:", req.user.email);
-        console.log("From:", process.env.SENDER_EMAIL);
-
-        console.log("Before sendMail");
-
-            try {
-                const info = await transporter.sendMail(mailOptions);
-
-                console.log("✅ Booking email sent to:", req.user.email);
-                console.log("Message ID:", info.messageId);
-
-            } catch (emailError) {
-                console.error("❌ Email failed:", emailError);
-            }
-
-            console.log("After sendMail");
-
-            res.json({
-                success: true,
-                message: "Booking created successfully"
-            });
     } catch (error) {
         console.log(error)
         res.json({success : false, message : "Failed to create booking " })

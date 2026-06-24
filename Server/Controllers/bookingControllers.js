@@ -114,6 +114,11 @@ export const createBooking = async (req, res)=>{
                 emailError.response?.data || emailError.message
             );
         }
+        return res.json({
+            success: true,
+            message: "Booking created successfully",
+            booking,
+        });
 
     } catch (error) {
         console.log(error)
